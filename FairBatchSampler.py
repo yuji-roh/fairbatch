@@ -153,7 +153,8 @@ class FairBatch(Sampler):
         """
         
         self.model.eval()
-        logit = self.model(self.x_data)
+        # The model outputs shape (N, 1); BCELoss needs the same shape as the (N,) labels.
+        logit = self.model(self.x_data).squeeze()
 
         criterion = torch.nn.BCELoss(reduction = 'none')
         
